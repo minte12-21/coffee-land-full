@@ -1,0 +1,182 @@
+
+:root {
+  --color-primary: #16302b;      /* deep teal — richer, more boutique than forest green */
+  --color-secondary: #c89b5d;    /* warm gold — softer, more premium than terracotta */
+  --color-bg: #ffffff;
+  --color-cream: #f7f2e9;        /* warm ivory */
+  --color-charcoal: #221f1a;
+
+  --color-pine: #0f211d;         /* near-black teal for deep sections */
+  --color-sage: #eae3d3;         /* warm sand, alternating section tone */
+  --color-terracotta-soft: #e8d2a0;
+  --color-line: rgba(22, 48, 43, 0.14);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, sans-serif;
+
+  --section-pad-y: clamp(4rem, 8vw, 7.5rem);
+  --container-pad-x: clamp(1.1rem, 5vw, 3rem);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.3s;
+  --dur-med: 0.6s;
+
+  --shadow-soft: 0 10px 30px -14px rgba(31, 46, 38, 0.28);
+  --shadow-lift: 0 26px 50px -18px rgba(31, 46, 38, 0.36);
+  --radius-lg: 18px;
+  --radius-md: 10px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-charcoal);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-primary);
+  margin: 0;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: var(--font-body); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.section { padding: var(--section-pad-y) var(--container-pad-x); }
+.section-inner { max-width: 1240px; margin: 0 auto; width: 100%; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: var(--color-secondary);
+}
+
+.section-heading {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 1.1rem;
+  letter-spacing: 0.01em;
+}
+
+.section-sub {
+  font-family: var(--font-body);
+  color: #5c6b60;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  max-width: 620px;
+  line-height: 1.75;
+}
+
+.btn-terracotta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-secondary);
+  color: #fff;
+  border: 1px solid var(--color-secondary);
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 30px;
+  transition: transform var(--dur-fast) var(--ease-premium),
+    background var(--dur-fast) var(--ease-premium),
+    box-shadow var(--dur-fast) var(--ease-premium);
+}
+
+.btn-terracotta:hover {
+  background: #b3673c;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(250, 246, 238, 0.55);
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 30px;
+  transition: transform var(--dur-fast) var(--ease-premium),
+    background var(--dur-fast) var(--ease-premium);
+}
+
+.btn-outline-cream:hover {
+  background: rgba(250, 246, 238, 0.12);
+  transform: translateY(-2px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s var(--ease-premium), transform 0.8s var(--ease-premium);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Signature motif: a coffee-leaf line illustration, used as a
+   recurring divider — distinct from a restaurant's branch/berry mark,
+   evoking the plantation grounds the hotel sits within. */
+.leaf-divider {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 2rem;
+  color: var(--color-secondary);
+  opacity: 0.9;
+}
+.leaf-divider svg { width: 84px; height: auto; }
+
+/* Global responsive safety: nothing should force horizontal scroll */
+img, video, iframe { max-width: 100%; }
+.row { --bs-gutter-x: 1.5rem; }
+
+@media (max-width: 400px) {
+  :root {
+    --section-pad-y: clamp(3rem, 10vw, 5rem);
+  }
+}

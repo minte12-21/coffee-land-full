@@ -1,0 +1,98 @@
+.clh-menu { background: var(--color-cream); }
+
+.clh-menu__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 2rem 0 0.5rem;
+}
+
+.clh-menu__filter-btn {
+  background: transparent;
+  border: 1px solid var(--color-line);
+  color: var(--color-primary);
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: all var(--dur-fast) var(--ease-premium);
+}
+
+.clh-menu__filter-btn:hover { border-color: var(--color-secondary); }
+
+.clh-menu__filter-btn.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.clh-menu-card {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 100%;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur-med) var(--ease-premium),
+    box-shadow var(--dur-med) var(--ease-premium);
+}
+
+.clh-menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.clh-menu-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  height: clamp(180px, 30vw, 220px);
+}
+
+.clh-menu-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-premium);
+}
+
+.clh-menu-card:hover .clh-menu-card__image-wrap img { transform: scale(1.07); }
+
+.clh-menu-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(15, 33, 29, 0.82);
+  color: var(--color-secondary);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.65rem;
+  border-radius: 20px;
+}
+
+.clh-menu-card__body { padding: clamp(1.1rem, 4vw, 1.5rem); }
+
+.clh-menu-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.clh-menu-card__top h3 { font-size: 1.12rem; font-weight: 600; }
+
+.clh-menu-card__price {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-secondary);
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.clh-menu-card__body p {
+  color: #5c6b60;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}

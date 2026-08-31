@@ -1,0 +1,126 @@
+.clh-rooms { background: var(--color-bg); }
+
+.clh-room-card {
+  background: var(--color-cream);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur-med) var(--ease-premium),
+    box-shadow var(--dur-med) var(--ease-premium);
+}
+
+.clh-room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.clh-room-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  height: clamp(200px, 40vw, 260px);
+  flex-shrink: 0;
+}
+
+.clh-room-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-premium);
+}
+
+.clh-room-card:hover .clh-room-card__image-wrap img {
+  transform: scale(1.06);
+}
+
+.clh-room-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--color-secondary);
+  color: #fff;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border-radius: 20px;
+}
+
+.clh-room-card__body {
+  padding: clamp(1.1rem, 4vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.clh-room-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.clh-room-card__top h3 {
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: 600;
+}
+
+.clh-room-card__price {
+  font-weight: 700;
+  color: var(--color-secondary);
+  white-space: nowrap;
+  font-size: 0.98rem;
+}
+
+.clh-room-card__price small {
+  font-weight: 400;
+  color: #7c8a80;
+  font-size: 0.75rem;
+}
+
+.clh-room-card__meta {
+  font-size: 0.82rem;
+  color: #7c8a80;
+  margin-bottom: 0.7rem;
+}
+
+.clh-room-card__desc {
+  color: #5c6b60;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.clh-room-card__amenities {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.clh-room-card__amenities li {
+  font-size: 0.72rem;
+  color: var(--color-primary);
+  background: var(--color-sage);
+  padding: 0.3rem 0.65rem;
+  border-radius: 20px;
+}
+
+.clh-room-card__cta {
+  margin-top: auto;
+  align-self: flex-start;
+  width: 100%;
+  text-align: center;
+}
+
+@media (min-width: 420px) {
+  .clh-room-card__cta {
+    width: auto;
+  }
+}

@@ -1,0 +1,114 @@
+.clh-gallery { background: var(--color-cream); }
+
+.clh-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.clh-gallery__item {
+  position: relative;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: clamp(140px, 32vw, 220px);
+  background: none;
+}
+
+.clh-gallery__item--tall {
+  height: clamp(300px, 66vw, 460px);
+  grid-row: span 2;
+}
+
+.clh-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.clh-gallery__item:hover img { transform: scale(1.06); }
+
+.clh-gallery__zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(31, 46, 38, 0);
+  color: transparent;
+  font-size: 1.6rem;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.clh-gallery__item:hover .clh-gallery__zoom {
+  background: rgba(31, 46, 38, 0.35);
+  color: #fff;
+}
+
+.clh-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(20, 30, 24, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem 1rem;
+  animation: clh-lightbox-in 0.25s ease;
+}
+
+@keyframes clh-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+
+.clh-lightbox__image {
+  max-width: min(92vw, 1100px);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.clh-lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(250, 246, 238, 0.1);
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+
+.clh-lightbox__nav {
+  position: absolute;
+  top: auto;
+  bottom: 1rem;
+  background: rgba(250, 246, 238, 0.08);
+  border: 1px solid rgba(250, 246, 238, 0.25);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast) ease;
+}
+
+.clh-lightbox__nav:hover { background: rgba(201, 124, 75, 0.3); }
+.clh-lightbox__nav--prev { left: 1rem; }
+.clh-lightbox__nav--next { right: 1rem; }
+
+@media (min-width: 640px) {
+  .clh-gallery__grid { grid-template-columns: repeat(4, 1fr); }
+  .clh-lightbox { padding: 2rem; }
+  .clh-lightbox__nav {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+}

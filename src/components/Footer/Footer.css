@@ -1,0 +1,82 @@
+.clh-footer {
+  background: var(--color-pine);
+  color: rgba(250, 246, 238, 0.75);
+  padding: clamp(3rem, 8vw, 4.5rem) clamp(1.1rem, 5vw, 3rem) 0;
+}
+
+.clh-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.2rem;
+  padding-bottom: 2.6rem;
+  border-bottom: 1px solid rgba(250, 246, 238, 0.1);
+}
+
+.clh-footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.clh-footer__logo em { font-style: normal; color: var(--color-secondary); }
+
+.clh-footer__brand p { font-size: 0.86rem; line-height: 1.65; max-width: 320px; }
+
+.clh-footer__col h5 {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.clh-footer__col ul { list-style: none; padding: 0; margin: 0; }
+.clh-footer__col li { margin-bottom: 0.65rem; font-size: 0.86rem; }
+.clh-footer__col a { transition: color var(--dur-fast) ease; }
+.clh-footer__col a:hover { color: var(--color-secondary); }
+
+.clh-footer__newsletter p { font-size: 0.84rem; margin-bottom: 1rem; line-height: 1.55; }
+
+.clh-footer__form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.clh-footer__form input {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.68rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 246, 238, 0.2);
+  background: rgba(250, 246, 238, 0.05);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+}
+
+.clh-footer__form input::placeholder { color: rgba(250, 246, 238, 0.45); }
+.clh-footer__form button { padding: 0.68rem 1.3rem; font-size: 0.83rem; white-space: nowrap; }
+.clh-footer__thanks { color: var(--color-secondary); font-size: 0.86rem; }
+
+.clh-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.78rem;
+}
+
+@media (min-width: 576px) {
+  .clh-footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 992px) {
+  .clh-footer__grid { 
+    /* Changes grid tracking to auto-fit around content dimensions */
+    grid-template-columns: max-content max-content max-content; 
+    /* Commands the 3 columns to split and scatter evenly across the screen */
+    justify-content: space-between; 
+  }
+  .clh-footer__bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+}

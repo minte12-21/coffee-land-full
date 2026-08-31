@@ -1,0 +1,76 @@
+.clh-outdoor {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sage);
+}
+
+.clh-outdoor__media {
+  width: 100%;
+  height: clamp(240px, 60vw, 420px);
+  overflow: hidden;
+}
+
+.clh-outdoor__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clh-outdoor__content {
+  padding: var(--section-pad-y) var(--container-pad-x);
+  display: flex;
+  align-items: center;
+}
+
+.clh-outdoor__content > div {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.clh-outdoor__list {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.clh-outdoor__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 0.94rem;
+  color: var(--color-charcoal);
+  line-height: 1.5;
+}
+
+.clh-outdoor__list li span {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+@media (min-width: 992px) {
+  .clh-outdoor {
+    flex-direction: row;
+    min-height: 560px;
+  }
+  .clh-outdoor__media {
+    width: 50%;
+    height: auto;
+  }
+  .clh-outdoor__content {
+    width: 50%;
+  }
+  .clh-outdoor__content > div {
+    margin: 0;
+  }
+}

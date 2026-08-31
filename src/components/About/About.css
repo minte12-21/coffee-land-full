@@ -1,0 +1,49 @@
+.clh-about { background: var(--color-bg); }
+
+.clh-about__image-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+
+.clh-about__image-wrap img {
+  width: 100%;
+  height: clamp(280px, 50vw, 460px);
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
+.clh-about__image-accent {
+  display: none !important;
+}
+
+.clh-about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem 1rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.clh-about__stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.clh-about__stat-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: #7c8a80;
+}
+
+@media (min-width: 576px) {
+  .clh-about__stats { grid-template-columns: repeat(4, 1fr); }
+}
