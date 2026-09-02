@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import client from '../../api/client';
 import './DynamicMenu.css';
 
+const CATEGORY_ORDER = ['Breakfast', 'Lunch', 'Dinner', 'Drinks'];
+
 const CATEGORY_LABELS = {
   All: { en: 'All', am: 'ሁሉም' },
   Breakfast: { en: 'Breakfast', am: 'ቁርስ' },
@@ -53,7 +55,15 @@ export default function DynamicMenu() {
 
   const categories = useMemo(() => {
     const unique = [...new Set(products.map((p) => p.category))];
-    return ['All', ...unique];
+    const sorted = unique.sort((a, b) => {
+      const ai = CATEGORY_ORDER.indexOf(a);
+      const bi = CATEGORY_ORDER.indexOf(b);
+      if (ai === -1 && bi === -1) return a.localeCompare(b);
+      if (ai === -1) return 1;
+      if (bi === -1) return -1;
+      return ai - bi;
+    });
+    return ['All', ...sorted];
   }, [products]);
 
   const visibleProducts = useMemo(() => {
