@@ -2,6 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import client from '../../api/client';
 import './DynamicMenu.css';
 
+const CATEGORY_LABELS = {
+  All: { en: 'All', am: 'ሁሉም' },
+  Breakfast: { en: 'Breakfast', am: 'ቁርስ' },
+  Lunch: { en: 'Lunch', am: 'ምሳ' },
+  Dinner: { en: 'Dinner', am: 'እራት' },
+  Drinks: { en: 'Drinks', am: 'መጠጦች' },
+};
+
+function categoryLabel(cat, lang) {
+  return CATEGORY_LABELS[cat]?.[lang] || cat;
+}
+
 export default function DynamicMenu() {
   const [products, setProducts] = useState([]);
   const [status, setStatus] = useState('loading');
@@ -10,15 +22,10 @@ export default function DynamicMenu() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const gridRef = useRef(null);
 
-  // ---- LANGUAGE TOGGLE ----
-  // Live for preview. Real translation needs title_am / description_am
-  // columns on the backend (not added yet) — until then this safely
-  // falls back to the English text for every item.
   const [lang, setLang] = useState('en'); // 'en' | 'am'
   const t = (item) => (lang === 'am' && item.title_am ? item.title_am : item.title);
   const d = (item) => (lang === 'am' && item.description_am ? item.description_am : item.description);
 
-  // ---- DARK MODE TOGGLE ----
   const [theme, setTheme] = useState('light'); // 'light' | 'dark'
 
   const fetchProducts = () => {
@@ -163,7 +170,7 @@ export default function DynamicMenu() {
                 className={`dm__tab ${activeCategory === cat ? 'dm__tab--active' : ''}`}
                 onClick={() => setActiveCategory(cat)}
               >
-                {cat}
+                {categoryLabel(cat, lang)}
               </button>
             ))}
           </div>
@@ -257,7 +264,9 @@ export default function DynamicMenu() {
               />
             </div>
             <div className="dm-modal__body">
-              <span className="dm-modal__category">{selectedProduct.category}</span>
+              <span className="dm-modal__category">
+                {categoryLabel(selectedProduct.category, lang)}
+              </span>
               <h2 className="dm-modal__title">{t(selectedProduct)}</h2>
               {d(selectedProduct) && <p className="dm-modal__desc">{d(selectedProduct)}</p>}
               <span className="dm-modal__price">
