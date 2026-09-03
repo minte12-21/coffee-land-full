@@ -28,7 +28,7 @@ export default function Footer() {
       <div className="section-inner clh-footer__grid">
         <div className="clh-footer__brand">
           <span className="clh-footer__logo">
-            🌿 Coffee Land <em>Hotel</em>
+            Coffee Land <em>Hotel</em>
           </span>
           <p>
             Boutique rooms and garden terrace dining, set among the hills where
