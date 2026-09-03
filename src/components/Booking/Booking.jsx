@@ -1,7 +1,7 @@
-import LeafDivider from '../LeafDivider';
-import useReveal from '../../hooks/useReveal';
-import './Booking.css';
-import bookingImg from '../../../images/photo_2026-07-11_12-52-01.jpg';
+import LeafDivider from "../LeafDivider";
+import useReveal from "../../hooks/useReveal";
+import "./Booking.css";
+import bookingImg from "../../../images/photo_2026-07-11_12-52-01.jpg";
 
 export default function Booking() {
   const containerRef = useReveal();
@@ -15,12 +15,17 @@ export default function Booking() {
             <p className="eyebrow">Reserve Your Stay</p>
             <h2 className="section-heading">Book Your Room</h2>
             <p className="section-sub">
-              Choose your dates and room, and we'll confirm availability by phone
-              shortly after you submit.
+              Choose your dates and room, and we'll confirm availability by
+              phone shortly after you submit.
             </p>
-            
+
             <div className="clh-booking__actions">
-              <a href="mailto:mintesinotmesfin1221@gmail.com" className="btn-terracotta">
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=mintesinotmesfin1221@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-terracotta"
+              >
                 Email Owner
               </a>
               <button type="button" className="btn-terracotta">
