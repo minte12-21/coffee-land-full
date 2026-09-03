@@ -20,7 +20,7 @@ export default function Booking() {
             </p>
             
             <div className="clh-booking__actions">
-              <a href="mailto:stay@coffeelandhotel.et" className="btn-terracotta">
+              <a href="mailto:mintesinotmesfin1221@gmail.com" className="btn-terracotta">
                 Email Owner
               </a>
               <button type="button" className="btn-terracotta">

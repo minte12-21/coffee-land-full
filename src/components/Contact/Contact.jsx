@@ -2,7 +2,6 @@ import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa';
 import LeafDivider from '../LeafDivider';
 import useReveal from '../../hooks/useReveal';
 import './Contact.css';
-import mapimg from '../../../images/photo_2026-07-11_10-30-15.jpg';
 
 const SOCIALS = [
   { 
@@ -64,24 +63,14 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* <div className="col-12 col-lg-7 reveal reveal-delay-2">
+          <div className="col-12 col-lg-7 reveal reveal-delay-2">
             <div className="clh-contact__map">
               <iframe
                 title="Coffee Land Hotel location"
-                src="https://www.google.com/maps?q=Bonga,Ethiopia&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1796.9291427836283!2d36.2465829580916!3d7.267732846273473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17aebd6bf0a2973d%3A0x1fb400b1ccd147f7!2sCoffee%20Land%20Hotel!5e1!3m2!1sen!2set!4v1788414925305!5m2!1sen!2set"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-              />
-            </div>
-          </div> */}
-
-          <div className="col-12 col-lg-7 reveal reveal-delay-2">
-            <div className="clh-contact__image-wrap">
-              <img 
-                src={mapimg}
-                alt="Coffee Land Hotel" 
-                loading="lazy" 
               />
             </div>
           </div>

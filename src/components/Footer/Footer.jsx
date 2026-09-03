@@ -81,6 +81,7 @@ export default function Footer() {
           reserved.
         </p>
         <p>Bonga, Kaffa Zone, Ethiopia</p>
+        <p><a href="https://micore-sol.vercel.app/" target="_blank" rel="noopener noreferrer" className="clh-footer__credit">Developed by MICORE Solutions</a></p>
       </div>
     </footer>
   );
