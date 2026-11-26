@@ -12,7 +12,9 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
 
   const [form, setForm] = useState({
     title: product?.title || '',
+    title_am: product?.title_am || '',
     description: product?.description || '',
+    description_am: product?.description_am || '',
     price: product?.price ?? '',
     category: product?.category || CATEGORIES[0],
   });
@@ -43,7 +45,9 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
 
     const formData = new FormData();
     formData.append('title', form.title);
+    formData.append('title_am', form.title_am.trim());
     formData.append('description', form.description);
+    formData.append('description_am', form.description_am.trim());
     formData.append('price', form.price);
     formData.append('category', form.category);
     if (imageFile) formData.append('image', imageFile);
@@ -70,8 +74,30 @@ export default function ProductFormModal({ product, onClose, onSubmit }) {
           <label htmlFor="pf-title">Title</label>
           <input id="pf-title" name="title" type="text" value={form.title} onChange={handleChange} required />
 
+          <label htmlFor="pf-title-am">Title (Amharic) — አማርኛ ስም</label>
+          <input
+            id="pf-title-am"
+            name="title_am"
+            type="text"
+            lang="am"
+            placeholder="የምግቡ ስም"
+            value={form.title_am}
+            onChange={handleChange}
+          />
+
           <label htmlFor="pf-description">Description</label>
           <textarea id="pf-description" name="description" rows={3} value={form.description} onChange={handleChange} />
+
+          <label htmlFor="pf-description-am">Description (Amharic) — አማርኛ መግለጫ</label>
+          <textarea
+            id="pf-description-am"
+            name="description_am"
+            rows={3}
+            lang="am"
+            placeholder="የምግቡ መግለጫ"
+            value={form.description_am}
+            onChange={handleChange}
+          />
 
           <div className="admin-form__row">
             <div>
